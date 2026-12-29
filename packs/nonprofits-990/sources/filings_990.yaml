@@ -1,0 +1,42 @@
+name: filings_990
+description: Nonprofit Form 990 search results hydrated with latest filing figures from ProPublica Nonprofit Explorer API.
+kind: api
+method: GET
+url_template: "https://projects.propublica.org/nonprofits/api/v2/search.json?state%5Bid%5D={state}"
+terms_url: "https://projects.propublica.org/nonprofits/api"
+refresh: monthly
+table: raw_990_filings
+key: [ein]
+json_path: organizations
+hydrate:
+  url_template: "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json"
+  merge_paths:
+    - organization
+    - filings_with_data.0
+  max_items: 25
+  workers: 5
+field_map:
+  ein: [strein, ein]
+  name: name
+  address: [address, city]
+  ntee_code: ntee_code
+  total_revenue: [totrevenue, revenue_amount]
+  total_expenses: totfuncexpns
+  net_assets: [totnetassetend, asset_amount]
+  tax_year: [tax_prd_yr, tax_period]
+  state: state
+columns:
+  ein: text
+  name: text
+  address: text
+  ntee_code: text
+  total_revenue: number
+  total_expenses: number
+  net_assets: number
+  tax_year: text
+  state: text
+resolve:
+  entity_name: name
+  address: address
+  ids:
+    ein: ein

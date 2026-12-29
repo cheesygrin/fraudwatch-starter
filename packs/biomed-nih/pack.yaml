@@ -1,0 +1,22 @@
+name: biomed-nih
+version: 0.2.0
+summary: Cancer and biomedical research grants from the public NIH RePORTER API (all 50 states).
+subject: organization
+geography:
+  level: state
+  required: [state]
+  optional: []
+settings:
+  min_flags: 2
+  lookback_years: 3
+sources:
+  - nih_projects
+screens:
+  - award_size_outlier
+  - high_project_concentration
+  - shared_facility_cluster
+forbidden_inputs:
+  - nationality
+  - ethnicity
+  - religion
+  - surname_origin

@@ -1,0 +1,42 @@
+# Real data never belongs in this repo. Only synthetic fixtures are tracked.
+/data/
+/review/
+/packets/
+/out/
+/logs/
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.parquet
+*.pdf
+*.xlsx
+*.xls
+*.zip
+*.csv
+*.tsv
+*.jsonl
+!packs/*/fixtures/**
+!tests/fixtures/**
+
+# Config and secrets
+.env
+.env.*
+!.env.example
+fraudwatch.config.yaml
+SETUP.md
+PACK_BUILD_PROMPT.md
+blocklist*
+*.pem
+*.key
+
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Build leftovers
+*.egg-info/
+build/
+dist/

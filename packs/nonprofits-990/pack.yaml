@@ -1,0 +1,22 @@
+name: nonprofits-990
+version: 0.2.0
+summary: Charities and foundations from the public ProPublica Nonprofit Explorer (IRS Form 990) API.
+subject: organization
+geography:
+  level: state
+  required: [state]
+  optional: []
+settings:
+  min_flags: 2
+  lookback_years: 3
+sources:
+  - filings_990
+screens:
+  - high_expense_to_revenue
+  - revenue_peer_outlier
+  - shared_address_nonprofits
+forbidden_inputs:
+  - nationality
+  - ethnicity
+  - religion
+  - surname_origin

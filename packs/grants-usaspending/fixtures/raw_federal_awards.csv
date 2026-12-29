@@ -1,0 +1,37 @@
+award_id,recipient_name,recipient_address,awarding_agency,award_type,amount,start_date,end_date,state
+FA-1001,Zorbex Federal Demo LLC,110 Demo Ave Suite 5,Department of Health,Grant,420000,2025-01-10,2026-01-10,FL
+FA-1002,Zorbex Federal Demo LLC,110 Demo Ave Suite 5,Department of Health,Grant,380000,2025-01-24,2026-01-24,FL
+FA-1003,Zorbex Federal Demo LLC,110 Demo Ave Suite 5,Department of Health,Grant,410000,2025-02-08,2026-02-08,FL
+FA-1004,Kandor Public Demo Inc,200 Example St Suite 400,Department of Energy,Grant,310000,2025-02-01,2026-02-01,FL
+FA-1005,Kandor Public Demo Inc,200 Example St Suite 400,Department of Energy,Grant,290000,2025-02-15,2026-02-15,FL
+FA-1006,Kandor Public Demo Inc,200 Example St Suite 400,Department of Energy,Grant,300000,2025-02-28,2026-02-28,FL
+FA-1010,Meridian Solo Demo Corp,305 Sample Rd,Department of Energy,Grant,950000,2025-01-15,2026-01-15,FL
+FA-1011,Qorix Repeat Demo LLC,306 Sample Rd,Department of Health,Grant,42000,2025-01-12,2026-01-12,FL
+FA-1012,Qorix Repeat Demo LLC,306 Sample Rd,Department of Health,Grant,40000,2025-01-26,2026-01-26,FL
+FA-1013,Qorix Repeat Demo LLC,306 Sample Rd,Department of Health,Grant,39000,2025-02-10,2026-02-10,FL
+FA-1020,Trelon Demo Advisory LLC,200 Example St Suite 400,Department of Health,Grant,95000,2025-01-14,2026-01-14,FL
+FA-1021,Nervik Demo Studio Inc,200 Example St Suite 400,Department of Energy,Grant,102000,2025-01-22,2026-01-22,FL
+FA-1022,Braxel Demo Transit LLC,200 Example St Suite 400,Department of Health,Grant,98000,2025-02-02,2026-02-02,FL
+FA-1030,Alveron Demo Health LLC,401 Demo Ave,Department of Health,Grant,100000,2025-01-11,2026-01-11,FL
+FA-1031,Bexley Demo Care Inc,402 Demo Ave,Department of Health,Grant,92000,2025-01-18,2026-01-18,FL
+FA-1032,Corvid Demo Clinic LLC,403 Demo Ave,Department of Health,Grant,108000,2025-01-25,2026-01-25,FL
+FA-1033,Delmar Demo Civic Corp,404 Demo Ave,Department of Health,Grant,96000,2025-02-01,2026-02-01,FL
+FA-1034,Elnor Demo Outreach LLC,405 Demo Ave,Department of Health,Grant,104000,2025-02-09,2026-02-09,FL
+FA-1035,Fervon Demo Services Inc,406 Demo Ave,Department of Health,Grant,99000,2025-02-16,2026-02-16,FL
+FA-1036,Glimmer Demo Youth LLC,407 Demo Ave,Department of Health,Grant,112000,2025-02-23,2026-02-23,FL
+FA-1037,Haldor Demo Support Corp,408 Demo Ave,Department of Health,Grant,94000,2025-03-02,2026-03-02,FL
+FA-1038,Irving Demo Shelter LLC,409 Demo Ave,Department of Health,Grant,106000,2025-03-09,2026-03-09,FL
+FA-1039,Jovex Demo Pantry Inc,410 Demo Ave,Department of Health,Grant,97000,2025-03-16,2026-03-16,FL
+FA-1040,Kestrel Demo Aid LLC,411 Demo Ave,Department of Health,Grant,101000,2025-03-23,2026-03-23,FL
+FA-1041,Lornix Demo Center Corp,412 Demo Ave,Department of Health,Grant,93000,2025-03-30,2026-03-30,FL
+FA-1042,Mevra Demo Health LLC,413 Demo Ave,Department of Health,Grant,105000,2025-04-06,2026-04-06,FL
+FA-1043,Nivon Demo Care Inc,414 Demo Ave,Department of Health,Grant,91000,2025-04-13,2026-04-13,FL
+FA-1044,Orvax Demo Energy LLC,501 Example St,Department of Energy,Grant,98000,2025-01-13,2026-01-13,FL
+FA-1045,Pelar Demo Grid Inc,502 Example St,Department of Energy,Grant,103000,2025-01-20,2026-01-20,FL
+FA-1046,Quinor Demo Solar Corp,503 Example St,Department of Energy,Grant,95000,2025-01-27,2026-01-27,FL
+FA-1047,Ralvex Demo Power LLC,504 Example St,Department of Energy,Grant,107000,2025-02-03,2026-02-03,FL
+FA-1048,Stenor Demo Storage Inc,505 Example St,Department of Energy,Grant,99000,2025-02-10,2026-02-10,FL
+FA-1049,Tavon Demo Labs Corp,506 Example St,Department of Energy,Grant,101000,2025-02-17,2026-02-17,FL
+FA-1050,Ulrix Demo Wind LLC,507 Example St,Department of Energy,Grant,94000,2025-02-24,2026-02-24,FL
+FA-1051,Valkor Demo Hydro Inc,508 Example St,Department of Energy,Grant,106000,2025-03-03,2026-03-03,FL
+FA-1052,Wexor Demo Meters Corp,509 Example St,Department of Energy,Grant,97000,2025-03-10,2026-03-10,FL

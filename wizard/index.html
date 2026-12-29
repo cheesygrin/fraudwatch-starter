@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudWatch Starter — Offline Setup Wizard</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #526078;
+    --line: #d7deea;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --soft: #eef2ff;
+    --ok: #15803d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+  header {
+    margin-bottom: 20px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+  }
+  .sub {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+  }
+  .progress {
+    height: 6px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 16px 0 20px;
+  }
+  .bar {
+    height: 100%;
+    background: var(--accent);
+    width: 10%;
+    transition: width 0.2s ease;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  .why {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .opt:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--soft);
+  }
+  .opt input { margin-top: 4px; }
+  input[type="text"], textarea, select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+  }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.primary:hover { background: var(--accent-hover); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .output-box {
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    background: #f9fafb;
+  }
+  .output-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 12.5px;
+    max-height: 240px;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .agree-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .ok-note { color: var(--ok); font-size: 13px; font-weight: 600; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FraudWatch Starter — Setup Wizard</h1>
+    <p class="sub">Runs 100% offline in your browser tab. Makes no network requests and sends nothing anywhere.</p>
+    <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+  </header>
+  <main class="card" id="card"></main>
+</div>
+
+<script>
+const STATE = {
+  domain: "grants-usaspending",
+  state: "FL",
+  model_mode: "local",
+  model_url: "http://127.0.0.1:11434/v1",
+  model_name: "local-model",
+  ram_gb: "unsure",
+  extra_machines: "no",
+  comfort: "beginner",
+  hours_per_week: "5",
+  custom_who_pays: "",
+  custom_records: "",
+  custom_signals: "",
+  custom_innocent: "",
+  custom_authority: "",
+  agreements: [false, false, false, false],
+};
+
+const AGREEMENT_TEXT = [
+  "I understand this finds leads, not proof.",
+  "I will review every packet myself before sharing it with anyone.",
+  "I will not automate filing or send bulk tips.",
+  "I will keep names of flagged organizations private.",
+];
+
+function getSteps() {
+  const steps = [
+    {
+      id: "domain",
+      badge: "Step 1 of Setup",
+      prompt: "What do you want to investigate?",
+      why: "Pick a built-in public-records pack or build a custom pack for your own field.",
+      type: "radio",
+      options: [
+        ["grants-usaspending", "Federal grants and government spending (USAspending.gov, all 50 states)"],
+        ["biomed-nih", "Cancer and biomedical research grants (NIH RePORTER, all 50 states)"],
+        ["nonprofits-990", "Charities, foundations, and finance (IRS Form 990 via ProPublica)"],
+        ["demo", "Practice round first on made-up data (recommended if brand new)"],
+        ["custom", "Something else (generate a custom pack prompt for my AI)"],
+      ],
+    },
+    {
+      id: "state",
+      badge: "Location",
+      prompt: "Which US state do you want to start with?",
+      why: "Smaller areas run faster and are easier to verify by hand. You can expand later.",
+      type: "text",
+      placeholder: "Two-letter code (example: FL, TX, CA, OH)",
+    },
+    {
+      id: "model_mode",
+      badge: "AI Setup",
+      prompt: "Where will your AI model run?",
+      why: "Local models keep all notes on your machine. Hosted APIs work on lighter laptops.",
+      type: "radio",
+      options: [
+        ["local", "On my own computer (Ollama, LM Studio, llama.cpp, or vLLM)"],
+        ["hosted", "A hosted OpenAI-compatible API (key goes in .env, never in config)"],
+        ["unsure", "I'm not sure yet (let fw doctor check my hardware)"],
+      ],
+    },
+    {
+      id: "ram_gb",
+      badge: "Hardware",
+      prompt: "How much memory (RAM) does your computer have?",
+      why: "Not sure is totally fine — fw doctor detects your system automatically.",
+      type: "radio",
+      options: [
+        ["unsure", "Not sure (let fw doctor detect it)"],
+        ["8", "Under 16 GB"],
+        ["16", "16 to 32 GB"],
+        ["32", "32 to 64 GB"],
+        ["64", "Over 64 GB"],
+      ],
+    },
+    {
+      id: "extra_machines",
+      badge: "Multi-machine",
+      prompt: "Do you have extra computers on your network running AI models?",
+      why: "You can list multiple endpoints and fw tune will benchmark and balance them.",
+      type: "radio",
+      options: [
+        ["no", "No, just this computer"],
+        ["yes", "Yes, I will add another machine endpoint later"],
+      ],
+    },
+    {
+      id: "comfort",
+      badge: "Experience",
+      prompt: "How comfortable are you with a terminal?",
+      why: "Controls how much detail SETUP.md includes.",
+      type: "radio",
+      options: [
+        ["beginner", "Never used one (let my AI assistant run every command)"],
+        ["guided", "I can follow step-by-step instructions"],
+        ["developer", "Developer (just show me the commands)"],
+      ],
+    },
+    {
+      id: "hours_per_week",
+      badge: "Review Pace",
+      prompt: "How many hours a week can you spend reading finished packets?",
+      why: "Sets weekly_cap to two packets per hour so you never get buried in unreviewed leads.",
+      type: "radio",
+      options: [
+        ["2", "About 2 hours (4 packets per week)"],
+        ["5", "About 5 hours (10 packets per week)"],
+        ["10", "About 10 hours (20 packets per week)"],
+      ],
+    },
+  ];
+  if (STATE.domain === "custom") {
+    steps.push(
+      { id: "custom_who_pays", badge: "Custom Pack", prompt: "In one or two sentences, who pays whom for what?", why: "Defines the organizations and money flow your pack will monitor.", type: "textarea" },
+      { id: "custom_records", badge: "Custom Pack", prompt: "What public records exist about it?", why: "Examples: spending data, licenses, court dockets, inspection logs, published filings.", type: "textarea" },
+      { id: "custom_signals", badge: "Custom Pack", prompt: "Describe three patterns unusual operators show that honest ones do not.", why: "Each pattern becomes a deterministic SQL screen.", type: "textarea" },
+      { id: "custom_innocent", badge: "Custom Pack", prompt: "For each pattern, what is the most common honest explanation?", why: "Every screen requires an innocent explanation so the AI tries to clear flags first.", type: "textarea" },
+      { id: "custom_authority", badge: "Custom Pack", prompt: "Who oversees or regulates this field?", why: "Added to reporting.md so humans know the single right office to check.", type: "text", placeholder: "For example: State Licensing Board or Agency OIG" },
+    );
+  }
+  steps.push({ id: "agreement", badge: "Before You Download", prompt: "Confirm the ground rules", why: "Check all four boxes to unlock your ready-to-use setup files.", type: "agreement" });
+  return steps;
+}
+
+let idx = 0;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function buildConfigYaml() {
+  const pack = STATE.domain === "custom" ? "demo" : STATE.domain;
+  const st = (STATE.state || "FL").trim().toUpperCase().slice(0, 2) || "FL";
+  const cap = Number(STATE.hours_per_week || 5) * 2;
+  const url = STATE.model_mode === "hosted" ? "https://api.openai.com/v1" : "http://127.0.0.1:11434/v1";
+  const keyEnv = STATE.model_mode === "hosted" ? "LLM_API_KEY" : "";
+  let extra = "";
+  if (STATE.extra_machines === "yes") {
+    extra = `\n  # Add your second machine here, then run: fw tune\n  # - name: second-machine\n  #   base_url: http://SECOND_HOST:8080/v1\n  #   model: local-model\n  #   api_key_env: ""\n`;
+  }
+  return `pack: ${pack}
+geography:
+  state: ${st}
+weekly_cap: ${cap}
+endpoints:
+  - name: main
+    base_url: ${url}
+    model: local-model
+    api_key_env: "${keyEnv}"${extra}`;
+}
+
+function buildSetupMd() {
+  const pack = STATE.domain === "custom" ? "demo" : STATE.domain;
+  const cap = Number(STATE.hours_per_week || 5) * 2;
+  const intro = STATE.comfort === "beginner"
+    ? "Paste this sentence into Claude Code, Cursor, Codex, or Gemini and let it run every command for you:\n\n> Follow AGENTS.md and use my fraudwatch.config.yaml. Run the offline demo first, then walk me through one packet."
+    : "Run the commands below in your terminal inside this repository.";
+  const keyNote = STATE.model_mode === "hosted"
+    ? "\n3. Create a `.env` file with `LLM_API_KEY=your-key-here` (never commit `.env`).\n"
+    : "";
+  return `# Your Setup Guide
+
+Pack: \`${pack}\`  
+State: \`${(STATE.state || "FL").toUpperCase()}\`  
+Weekly cap: \`${cap}\` packets  
+
+${intro}
+
+## Commands
+
+1. Create a virtual environment and install dependencies:
+   \`\`\`sh
+   python3 -m venv .venv
+   .venv/bin/pip install pyyaml
+   \`\`\`
+2. Detect your hardware and any local AI servers (Ollama, LM Studio, llama.cpp, vLLM):
+   \`\`\`sh
+   PYTHONPATH=engine .venv/bin/python -m fw doctor --discover
+   \`\`\`${keyNote}
+3. Practice offline on made-up data first:
+   \`\`\`sh
+   PYTHONPATH=engine .venv/bin/python -m fw run --pack demo --offline
+   PYTHONPATH=engine .venv/bin/python -m fw review html
+   \`\`\`
+4. Open \`packets/review.html\` in your browser to inspect the practice packets.
+5. When ready for real public records, run:
+   \`\`\`sh
+   PYTHONPATH=engine .venv/bin/python -m fw tune
+   PYTHONPATH=engine .venv/bin/python -m fw run --pack ${pack}
+   \`\`\`
+
+Remember: keep \`data/\`, \`packets/\`, and \`fraudwatch.config.yaml\` private. Nothing is ever sent automatically.
+`;
+}
+
+function buildPackPrompt() {
+  return `# Custom Pack Build Prompt
+
+Paste this prompt into your AI coding assistant inside the repository:
+
+> Read \`docs/PACK_SPEC.md\` and \`docs/GROUND_RULES.md\`, then draft a new pack folder under \`packs/\` for the domain below. Write synthetic fixtures first (using safe fake names, \`00-\` EINs, \`Example St\` / \`Demo Ave\` addresses), include an \`innocent:\` line on every SQL screen, verify \`terms_url\` for every source, and run \`tools/leakcheck.py . --patterns-only\`.
+
+- **Who pays whom for what:** ${STATE.custom_who_pays || "(fill in)"}
+- **Public records available:** ${STATE.custom_records || "(fill in)"}
+- **Unusual patterns to turn into SQL screens:** ${STATE.custom_signals || "(fill in)"}
+- **Common honest explanations for each pattern:** ${STATE.custom_innocent || "(fill in)"}
+- **Oversight / regulatory body:** ${STATE.custom_authority || "(fill in)"}
+`;
+}
+
+function downloadFile(filename, content) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+}
+
+function copyText(text, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    });
+  } else {
+    window.prompt("Copy text:", text);
+  }
+}
+
+function renderOutputBlock(title, filename, content) {
+  const id = "out-" + filename.replace(/[^a-z0-9]/gi, "");
+  return `<div class="output-box">
+    <div class="output-head">
+      <strong>${esc(title)} (<code>${esc(filename)}</code>)</strong>
+      <div>
+        <button type="button" data-copy="${id}">Copy</button>
+        <button type="button" class="primary" data-dl="${esc(filename)}" data-src="${id}">Download</button>
+      </div>
+    </div>
+    <pre id="${id}">${esc(content)}</pre>
+  </div>`;
+}
+
+function render() {
+  const steps = getSteps();
+  if (idx >= steps.length) idx = steps.length - 1;
+  const step = steps[idx];
+  const pct = Math.round(((idx + 1) / steps.length) * 100);
+  document.getElementById("bar").style.width = pct + "%";
+
+  const card = document.getElementById("card");
+  let body = `<span class="badge">${esc(step.badge)}</span><h2>${esc(step.prompt)}</h2><p class="why">${esc(step.why)}</p>`;
+
+  if (step.type === "radio") {
+    body += step.options.map(([val, label]) => `
+      <label class="opt">
+        <input type="radio" name="q" value="${esc(val)}" ${STATE[step.id] === val ? "checked" : ""}>
+        <span>${esc(label)}</span>
+      </label>
+    `).join("");
+  } else if (step.type === "text") {
+    body += `<input type="text" id="field" value="${esc(STATE[step.id] || "")}" placeholder="${esc(step.placeholder || "")}" aria-label="${esc(step.prompt)}">`;
+  } else if (step.type === "textarea") {
+    body += `<textarea id="field" aria-label="${esc(step.prompt)}">${esc(STATE[step.id] || "")}</textarea>`;
+  } else if (step.type === "agreement") {
+    body += AGREEMENT_TEXT.map((txt, i) => `
+      <label class="agree-item">
+        <input type="checkbox" data-agree="${i}" ${STATE.agreements[i] ? "checked" : ""}>
+        <span>${esc(txt)}</span>
+      </label>
+    `).join("");
+    const allYes = STATE.agreements.every(Boolean);
+    if (allYes) {
+      body += `<p class="ok-note">All four ground rules confirmed. Save these files into your private project folder:</p>`;
+      body += renderOutputBlock("Engine config", "fraudwatch.config.yaml", buildConfigYaml());
+      body += renderOutputBlock("Personalized guide", "SETUP.md", buildSetupMd());
+      if (STATE.domain === "custom") {
+        body += renderOutputBlock("Custom pack prompt", "PACK_BUILD_PROMPT.md", buildPackPrompt());
+      }
+    } else {
+      body += `<p class="why">Check all four boxes above to show Download and Copy buttons.</p>`;
+    }
+  }
+
+  body += `<div class="nav">
+    <button type="button" id="back" ${idx === 0 ? "disabled" : ""}>Back</button>
+    ${idx < steps.length - 1 ? '<button type="button" class="primary" id="next">Next</button>' : '<button type="button" id="restart">Start over</button>'}
+  </div>`;
+
+  card.innerHTML = body;
+
+  card.querySelectorAll('input[type="radio"]').forEach((el) => {
+    el.addEventListener("change", () => { STATE[step.id] = el.value; });
+  });
+  const field = document.getElementById("field");
+  if (field) {
+    field.addEventListener("input", () => { STATE[step.id] = field.value; });
+  }
+  card.querySelectorAll("input[data-agree]").forEach((el) => {
+    el.addEventListener("change", () => {
+      STATE.agreements[Number(el.dataset.agree)] = el.checked;
+      render();
+    });
+  });
+  card.querySelectorAll("button[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      copyText(document.getElementById(btn.dataset.copy).textContent, btn);
+    });
+  });
+  card.querySelectorAll("button[data-dl]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      downloadFile(btn.dataset.dl, document.getElementById(btn.dataset.src).textContent);
+    });
+  });
+  const back = document.getElementById("back");
+  if (back) back.addEventListener("click", () => { if (idx > 0) { idx -= 1; render(); } });
+  const next = document.getElementById("next");
+  if (next) next.addEventListener("click", () => { idx += 1; render(); });
+  const restart = document.getElementById("restart");
+  if (restart) restart.addEventListener("click", () => { idx = 0; STATE.agreements = [false, false, false, false]; render(); });
+}
+
+render();
+</script>
+</body>
+</html>

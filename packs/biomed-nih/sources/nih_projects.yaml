@@ -1,0 +1,41 @@
+name: nih_projects
+description: Biomedical and cancer research awards from the official NIH RePORTER v2 API.
+kind: api
+method: POST
+url_template: "https://api.reporter.nih.gov/v2/projects/search"
+terms_url: "https://api.reporter.nih.gov/"
+refresh: monthly
+table: raw_nih_projects
+key: [project_num]
+json_path: results
+post_body:
+  criteria:
+    org_states: ["{state}"]
+    fiscal_years: [2024, 2025, 2026]
+  offset: 0
+  limit: 250
+  sort_field: award_amount
+  sort_order: desc
+field_map:
+  project_num: project_num
+  org_name: organization.org_name
+  org_address: organization.org_city
+  ic_code: agency_ic_admin.code
+  award_amount: award_amount
+  fiscal_year: fiscal_year
+  project_start: project_start_date
+  project_end: project_end_date
+  state: organization.org_state
+columns:
+  project_num: text
+  org_name: text
+  org_address: text
+  ic_code: text
+  award_amount: number
+  fiscal_year: integer
+  project_start: date
+  project_end: date
+  state: text
+resolve:
+  entity_name: org_name
+  address: org_address

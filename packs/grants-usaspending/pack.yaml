@@ -1,0 +1,22 @@
+name: grants-usaspending
+version: 0.2.0
+summary: Federal grants and contracts from the public USAspending.gov API (all 50 states).
+subject: organization
+geography:
+  level: state
+  required: [state]
+  optional: [counties]
+settings:
+  min_flags: 2
+  lookback_years: 3
+sources:
+  - awards
+screens:
+  - award_amount_outlier
+  - rapid_repeat_awards
+  - shared_address_recipients
+forbidden_inputs:
+  - nationality
+  - ethnicity
+  - religion
+  - surname_origin

@@ -1,0 +1,24 @@
+name: demo
+version: 0.2.0
+summary: Synthetic grants program for practicing the full workflow safely offline.
+subject: organization
+geography:
+  level: state
+  required: []
+  optional: [state]
+settings:
+  min_flags: 2
+  lookback_years: 5
+sources:
+  - awards
+  - registry
+screens:
+  - formed_before_award
+  - paid_after_dissolved
+  - address_cluster
+  - amount_outlier
+forbidden_inputs:
+  - nationality
+  - ethnicity
+  - religion
+  - surname_origin

@@ -1,0 +1,20 @@
+name: registry
+description: Synthetic corporate registry ledger for the offline demo pack.
+kind: file_drop
+url_template: "https://example.org/demo/registry.csv"
+terms_url: "https://example.org/demo/terms"
+refresh: manual
+table: raw_registry
+key: [doc_number]
+columns:
+  doc_number: text
+  name: text
+  status: text
+  filed_date: date
+  dissolved_date: date
+  principal_address: text
+resolve:
+  entity_name: name
+  address: principal_address
+  ids:
+    state_doc: doc_number

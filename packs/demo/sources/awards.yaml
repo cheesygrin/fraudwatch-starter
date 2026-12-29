@@ -1,0 +1,18 @@
+name: awards
+description: Synthetic grant awards ledger for the offline demo pack.
+kind: file_drop
+url_template: "https://example.org/demo/awards.csv"
+terms_url: "https://example.org/demo/terms"
+refresh: manual
+table: raw_awards
+key: [award_id]
+columns:
+  award_id: text
+  recipient_name: text
+  recipient_address: text
+  program: text
+  amount: number
+  award_date: date
+resolve:
+  entity_name: recipient_name
+  address: recipient_address

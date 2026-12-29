@@ -1,0 +1,19 @@
+# Copy this folder to packs/<your-pack-name>/ and edit. Full reference: docs/PACK_SPEC.md
+name: my-pack
+version: 0.1.0
+summary: One sentence on what this pack looks for.
+subject: organization
+geography:
+  level: state          # national | state | county
+  required: [state]
+  optional: [counties]
+settings:
+  min_flags: 2          # how many different screens must agree before the AI challenge
+  lookback_years: 5
+sources: []             # file names in sources/, without .yaml
+screens: []             # file names in screens/, without .sql
+forbidden_inputs:
+  - nationality
+  - ethnicity
+  - religion
+  - surname_origin

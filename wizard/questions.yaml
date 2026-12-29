@@ -1,0 +1,141 @@
+version: 1
+title: FraudWatch Starter Setup Wizard
+description: Answer a few plain questions to generate fraudwatch.config.yaml, SETUP.md, and (for custom fields) PACK_BUILD_PROMPT.md. Runs 100% offline.
+
+questions:
+  - id: domain
+    part: 1
+    prompt: "What do you want to investigate?"
+    why: "This selects a ready-made starter pack or helps you design a custom pack for your own field."
+    type: single
+    options:
+      - value: grants-usaspending
+        label: "Federal grants and government spending (USAspending.gov)"
+      - value: biomed-nih
+        label: "Cancer and biomedical research grants (NIH RePORTER)"
+      - value: nonprofits-990
+        label: "Charities, foundations, and finance (IRS Form 990)"
+      - value: demo
+        label: "Practice round first on made-up data (recommended for beginners)"
+      - value: custom
+        label: "Something else (build a custom pack for my field)"
+
+  - id: state
+    part: 1
+    prompt: "Which US state do you want to start with?"
+    why: "Smaller areas run faster and are much easier to verify by hand. You can expand later."
+    type: text
+    default: "FL"
+    placeholder: "Two-letter state code (for example: FL, TX, CA, OH)"
+
+  - id: model_mode
+    part: 2
+    prompt: "Where will your AI model run?"
+    why: "Local models keep all public-record notes on your own computer. Hosted APIs work on laptops without big GPUs."
+    type: single
+    options:
+      - value: local
+        label: "On my own computer (Ollama, LM Studio, llama.cpp, or vLLM)"
+      - value: hosted
+        label: "A hosted OpenAI-compatible API (key stays in .env, never in config)"
+      - value: unsure
+        label: "I'm not sure yet (let fw doctor detect my hardware)"
+
+  - id: ram_gb
+    part: 2
+    prompt: "How much memory (RAM) does your computer have?"
+    why: "Helps suggest a comfortable model size class. Choose 'Not sure' and fw doctor will detect it automatically."
+    type: single
+    default: "unsure"
+    options:
+      - value: "unsure"
+        label: "Not sure (let fw doctor detect it)"
+      - value: "8"
+        label: "Under 16 GB"
+      - value: "16"
+        label: "16 to 32 GB"
+      - value: "32"
+        label: "32 to 64 GB"
+      - value: "64"
+        label: "Over 64 GB"
+
+  - id: extra_machines
+    part: 2
+    prompt: "Do you have extra computers running AI models on your network?"
+    why: "The engine can spread work across multiple machines and fail over automatically if one goes offline."
+    type: single
+    default: "no"
+    options:
+      - value: "no"
+        label: "No, just this computer"
+      - value: "yes"
+        label: "Yes, I want to add another endpoint later"
+
+  - id: comfort
+    part: 2
+    prompt: "How comfortable are you with a terminal?"
+    why: "Adjusts how detailed SETUP.md will be."
+    type: single
+    default: "beginner"
+    options:
+      - value: beginner
+        label: "Never used one (let my AI assistant run everything)"
+      - value: guided
+        label: "Can follow step-by-step instructions"
+      - value: developer
+        label: "Developer (give me the short commands)"
+
+  - id: hours_per_week
+    part: 2
+    prompt: "How many hours a week can you spend reading finished packets?"
+    why: "Sets weekly_cap to two packets per hour so the tool never generates more than you can verify."
+    type: single
+    default: "5"
+    options:
+      - value: "2"
+        label: "About 2 hours (4 packets/week)"
+      - value: "5"
+        label: "About 5 hours (10 packets/week)"
+      - value: "10"
+        label: "About 10 hours (20 packets/week)"
+
+  - id: custom_who_pays
+    part: 3
+    show_if: { domain: custom }
+    prompt: "In one or two sentences, who pays whom for what?"
+    why: "Defines the organizations and money flow your custom pack will check."
+    type: textarea
+
+  - id: custom_records
+    part: 3
+    show_if: { domain: custom }
+    prompt: "What public records exist about it?"
+    why: "Examples: spending portals, state licensing boards, court dockets, inspection logs, published filings."
+    type: textarea
+
+  - id: custom_signals
+    part: 3
+    show_if: { domain: custom }
+    prompt: "Describe three patterns an unusual or deceptive operator shows that an honest one usually does not."
+    why: "Your field knowledge becomes the SQL screens."
+    type: textarea
+
+  - id: custom_innocent
+    part: 3
+    show_if: { domain: custom }
+    prompt: "For each pattern, what is the most common honest explanation?"
+    why: "Every screen requires an innocent explanation so the AI tries to disprove flags first."
+    type: textarea
+
+  - id: custom_authority
+    part: 3
+    show_if: { domain: custom }
+    prompt: "Who oversees or regulates this field?"
+    why: "Added to reporting.md so humans know the single right authority to check."
+    type: text
+
+agreement:
+  - "I understand this finds leads, not proof."
+  - "I will review every packet myself before sharing it with anyone."
+  - "I will not automate filing or send bulk tips."
+  - "I will keep names of flagged organizations private."

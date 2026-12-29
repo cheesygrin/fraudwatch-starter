@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraudwatch-starter"
+version = "0.2.0"
+description = "Starter kit for finding patterns in public records with local AI. Leads, not verdicts."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+fw = "fw.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["engine"]
